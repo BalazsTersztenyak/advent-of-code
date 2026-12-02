@@ -1,0 +1,30 @@
+"""Main entry point for Advent of Code 2026 solutions.
+"""
+
+import argparse
+
+from utils import read_lines_from_file
+
+
+def main(args):
+    """Main function to run the solution for a specific day.
+
+    Args:
+        args (argparse.Namespace): Parsed command-line arguments
+    """
+
+    lines = read_lines_from_file(f"day{args.day}/{args.filename}")
+
+    if args.day == 2:
+        import day2.day2 as day2
+        print(f"Day 2, Part 1: {day2.part1(lines)}")
+        print(f"Day 2, Part 2: {day2.part2(lines)}")
+    else:
+        print(f"No solution implemented for day {args.day}.")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Advent of Code 2026 Solutions")
+    parser.add_argument("day", type=int, help="Day of the challenge to run")
+    parser.add_argument("filename", help="Name of the input file")
+    args = parser.parse_args()
+    main(args)
