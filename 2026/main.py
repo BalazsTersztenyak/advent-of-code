@@ -2,6 +2,7 @@
 """
 
 import argparse
+import importlib
 
 from utils import read_lines_from_file
 
@@ -15,11 +16,11 @@ def main(args):
 
     lines = read_lines_from_file(f"day{args.day}/{args.filename}")
 
-    if args.day == 2:
-        import day2.day2 as day2
-        print(f"Day 2, Part 1: {day2.part1(lines)}")
-        print(f"Day 2, Part 2: {day2.part2(lines)}")
-    else:
+    try:
+        day = importlib.import_module(f"day{args.day}.day{args.day}")
+        print(f"Day {args.day}, Part 1: {day.part1(lines)}")
+        print(f"Day {args.day}, Part 2: {day.part2(lines)}")
+    except ImportError:
         print(f"No solution implemented for day {args.day}.")
 
 if __name__ == "__main__":
