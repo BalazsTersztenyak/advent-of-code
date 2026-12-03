@@ -2,6 +2,7 @@
 """
 
 import argparse
+import time
 import importlib
 
 from utils import read_lines_from_file
@@ -18,8 +19,13 @@ def main(args):
 
     try:
         day = importlib.import_module(f"day{args.day}.day{args.day}")
+        start = time.time()
         print(f"Day {args.day}, Part 1: {day.part1(lines)}")
+        mid = time.time()
+        print(f"Execution time: {mid - start} seconds")
         print(f"Day {args.day}, Part 2: {day.part2(lines)}")
+        end = time.time()
+        print(f"Execution time: {end - mid} seconds")
     except ImportError:
         print(f"No solution implemented for day {args.day}.")
 
